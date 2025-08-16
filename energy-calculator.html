@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Usage Calculator - Reyansh Renewable Energy Solutions</title>
+    <link rel="stylesheet" href="style.css"> <!-- Connects to your main CSS -->
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="header__logo">
+                    <h1>Reyansh Renewable Energy Solutions</h1>
+                    <p class="header__tagline">Powering Your Future with Clean Energy</p>
+                </div>
+                <div class="header__contact">
+                    <div class="contact-info">
+                        <span>📞 +91-9652362250</span>
+                        <span>📧 vallithippi@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link">Home</a></li>
+                    <li><a href="index.html#about" class="nav__link">About Us</a></li>
+                    <li><a href="index.html#products" class="nav__link">Products</a></li>
+                    <li><a href="index.html#services" class="nav__link">Services</a></li>
+                    <li><a href="index.html#pricing" class="nav__link">Pricing</a></li>
+                    <li><a href="index.html#contact" class="nav__link">Contact Us</a></li>
+                    <li><a href="energy-calculator.html" class="nav__link active">Calculator</a></li>
+                </ul>
+                <button class="nav__toggle" id="navToggle">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="header" style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);padding:30px;text-align:center;color:#fff;">
+            <h1>⚡ Calculate Your Energy Usage</h1>
+            <p>Determine your daily and monthly electricity consumption to choose the right solar system</p>
+        </div>
+
+        <div class="calculator-section">
+            <div class="intro">
+                <h2>🏠 Home Energy Calculator</h2>
+                <p>Enter the number of appliances you use to calculate your daily and monthly energy consumption. This will help you determine the perfect solar system size for your home.</p>
+            </div>
+
+            <form id="energyCalculator">
+                <div class="appliances-grid">
+                    <!-- Lights -->
+                    <div class="appliance-card">
+                        <div class="appliance-header">
+                            <span class="appliance-icon">💡</span>
+                            <span class="appliance-title">LED Lights</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="lights">Number of LED Lights:</label>
+                            <input type="number" id="lights" name="lights" min="0" value="5" onchange="calculateUsage()">
+                        </div>
+                        <div class="consumption-info">
+                            Power: 10W each | Usage: 5 hours/day
+                        </div>
+                        <div class="daily-consumption" id="lightsConsumption">0.25 kWh/day</div>
+                    </div>
+
+                    <!-- Fans -->
+                    <div class="appliance-card">
+                        <div class="appliance-header">
+                            <span class="appliance-icon">🌀</span>
+                            <span class="appliance-title">Ceiling Fans</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="fans">Number of Ceiling Fans:</label>
+                            <input type="number" id="fans" name="fans" min="0" value="4" onchange="calculateUsage()">
+                        </div>
+                        <div class="consumption-info">
+                            Power: 70W each | Usage: 8 hours/day
+                        </div>
+                        <div class="daily-consumption" id="fansConsumption">2.24 kWh/day</div>
+                    </div>
+
+                    <!-- Air Conditioners -->
+                    <div class="appliance-card">
+                        <div class="appliance-header">
+                            <span class="appliance-icon">❄️</span>
+                            <span class="appliance-title">Air Conditioners</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="acs">Number of ACs (1.5 Ton):</label>
+                            <input type="number" id="acs" name="acs" min="0" value="2" onchange="calculateUsage()">
+                        </div>
+                        <div class="consumption-info">
+                            Power: 1500W each | Usage: 6 hours/day
+                        </div>
+                        <div class="daily-consumption" id="acsConsumption">18.00 kWh/day</div>
+                    </div>
+
+                    <!-- Washing Machine -->
+                    <div class="appliance-card">
+                        <div class="appliance-header">
+                            <span class="appliance-icon">👕</span>
+                            <span class="appliance-title">Washing Machine</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="washing">Number of Washing Machines:</label>
+                            <input type="number" id="washing" name="washing" min="0" value="1" onchange="calculateUsage()">
+                        </div>
+                        <div class="consumption-info">
+                            Power: 500W each | Usage: 1 hour/day
+                        </div>
+                        <div class="daily-consumption" id="washingConsumption">0.50 kWh/day</div>
+                    </div>
+
+                    <!-- Refrigerator -->
+                    <div class="appliance-card">
+                        <div class="appliance-header">
+                            <span class="appliance-icon">🧊</span>
+                            <span class="appliance-title">Refrigerator</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="fridge">Number of Refrigerators:</label>
+                            <input type="number" id="fridge" name="fridge" min="0" value="1" onchange="calculateUsage()">
+                        </div>
+                        <div class="consumption-info">
+                            Power: 150W each | Usage: 24 hours/day
+                        </div>
+                        <div class="daily-consumption" id="fridgeConsumption">3.60 kWh/day</div>
+                    </div>
+
+                    <!-- Other Appliances -->
+                    <div class="appliance-card">
+                        <div class="appliance-header">
+                            <span class="appliance-icon">📺</span>
+                            <span class="appliance-title">Other Appliances</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="others">Additional Daily Usage (kWh):</label>
+                            <input type="number" id="others" name="others" min="0" step="0.1" value="0" onchange="calculateUsage()">
+                        </div>
+                        <div class="consumption-info">
+                            TV, Computer, Microwave, etc.
+                        </div>
+                        <div class="daily-consumption" id="othersConsumption">0.00 kWh/day</div>
+                    </div>
+                </div>
+
+                <div class="results-section">
+                    <h2>📊 Your Energy Consumption Summary</h2>
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <div class="result-value" id="dailyTotal">24.59</div>
+                            <div class="result-label">kWh per Day</div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-value" id="monthlyTotal">737.7</div>
+                            <div class="result-label">kWh per Month</div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-value" id="yearlyTotal">8975</div>
+                            <div class="result-label">kWh per Year</div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-value" id="monthlyCost">₹5901</div>
+                            <div class="result-label">Monthly Bill (₹8/kWh)</div>
+                        </div>
+                    </div>
+
+                    <div class="solar-recommendation" id="solarRecommendation">
+                        <h3>🌞 Solar System Recommendation</h3>
+                        <p id="recommendationText">
+                            Based on your consumption of 24.59 kWh/day, we recommend our <strong>5kW Solar System (Three Phase)</strong> which generates 20–25 kWh/day. This system costs <strong>₹3,60,000</strong> and can reduce your electricity bill by up to 90%. You'll save approximately <strong>₹5,311/month</strong> on electricity bills!
+                        </p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <span>&copy; 2024 Reyansh Renewable Energy Solutions. All rights reserved.</span>
+                <span>Follow us: 
+                    <span class="footer-social">
+                        <a href="#" title="Facebook">FB</a> | 
+                        <a href="#" title="Twitter">TW</a> | 
+                        <a href="#" title="Instagram">IG</a>
+                    </span>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
